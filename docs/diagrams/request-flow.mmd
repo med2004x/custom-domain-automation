@@ -1,0 +1,12 @@
+sequenceDiagram
+    Client->>API: POST /domains
+    API->>Service: RegisterDomain(hostname, tenant)
+    Service->>Repo: Save pending domain
+    Service-->>Client: verification token + domain id
+    Client->>API: POST /domains/{id}/dns-proof
+    API->>DNS: Upsert TXT proof
+    Poller->>DNS: Lookup TXT(hostname)
+    DNS-->>Poller: verification token
+    Poller->>Service: Activate domain
+    Service->>DNS: Provision CNAME target
+    Service->>Repo: Update status active

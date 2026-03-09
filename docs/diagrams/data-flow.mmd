@@ -1,0 +1,8 @@
+flowchart LR
+    Request[Domain request] --> Normalize[Normalize hostname]
+    Normalize --> Token[Generate verification token]
+    Token --> Persist[Persist pending domain]
+    Persist --> Proof[Publish TXT proof]
+    Proof --> Verify[Poll DNS and verify]
+    Verify --> Provision[Provision target record]
+    Provision --> Active[Active domain state]

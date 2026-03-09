@@ -1,0 +1,7 @@
+graph TD
+    Client --> API[Custom Domain API]
+    API --> Service[Workflow Service]
+    Service --> Repo[Domain Repository]
+    Service --> Poller[Verification Poller]
+    Poller --> DNS[DNS Provider Adapter]
+    Service --> DNS
